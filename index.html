@@ -54,9 +54,17 @@ font-size: 18px;
 <li><b>Among Us</b> should load and the reigon should already be on.</li>
 <li><b>Congrats!</b> You have loaded JoeySERVERS On IOS!</li>
 </ol>
-<a class="btn" href="amongus://init?servername=JoeySERVERS%20V2&serverport=443&serverip=https%3A%2F%trycloudflare.com&usedtls=false">
+<button class="btn" style="width:100%; border:none; cursor:pointer;" onclick="addRegion()">
 Add JoeySERVERS (iOS)
-</a>
+</button>
+
+<script>
+function addRegion() {
+const name = encodeURIComponent("JoeySERVERS V2");
+const url = encodeURIComponent("https://" + "trycloudflare.com");
+window.location.href = "amongus://init?servername=" + name + "&serverport=443&serverip=" + url + "&usedtls=false";
+}
+</script>
 </div>
 </body>
 </html>
