@@ -1,22 +1,4 @@
 @echo off
-title Add JoeySERVERS to Among Us (Windows)
-set /p CODE="Enter the 4-word JoeySERVERS code (e.g. apple-river-cloud-train): "
-set "DIR=%USERPROFILE%\AppData\LocalLow\Innersloth\Among Us"
-
-if not exist "%DIR%" (
-echo Could not find Among Us folder! Launch Among Us once first.
-pause
-exit /b
-)
-
-powershell -Command ^
-"$path = '%DIR%\regionInfo.json';" ^
-"if (Test-Path $path) { $json = Get-Content $path -Raw | ConvertFrom-Json } else { $json = [PSCustomObject]@{ CurrentRegionIdx = 0; Regions = @() } };" ^
-"$newRegion = [PSCustomObject]@{ '$type' = 'DnsRegionInfo, Assembly-CSharp'; Fqdn = '%CODE%.trycloudflare.com'; Name = 'JoeySERVERS'; Port = 443; Servers = @([PSCustomObject]@{ Name = 'JoeySERVERS-Master-1'; Ip = 'https://%CODE%.trycloudflare.com'; Port = 443; UseDtls = $false }); PingServer = '%CODE%.trycloudflare.com'; TranslateName = 1003 };" ^
-"$json.Regions = @($json.Regions | Where-Object { $_.Name -ne 'JoeySERVERS' }) + $newRegion;" ^
-"$json.CurrentRegionIdx = $json.Regions.Count - 1;" ^
-"$json | ConvertTo-Json -Depth 5 | Set-Content $path -Encoding UTF8;"
-
-echo Done! Open Among Us on PC and select JoeySERVERS from the bottom-right globe menu.
-pause
+title JoeySERVERS Local Laptop Installer
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$dir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Innersloth\Among Us'; if (!(Test-Path $dir)) { Write-Host 'Launch Among Us once first!'; pause; exit } $path = Join-Path $dir 'regionInfo.json'; $json = if (Test-Path $path) { Get-Content $path -Raw | ConvertFrom-Json } else { [PSCustomObject]@{ CurrentRegionIdx = 0; Regions = @() } }; $srv = [PSCustomObject]@{ Name = 'Local-1'; Ip = 'http://127.0.0.1'; Port = 22023; UseDtls = $false }; $reg = [PSCustomObject]@{ '$type' = 'DnsRegionInfo, Assembly-CSharp'; Fqdn = '127.0.0.1'; Name = 'JoeySERVERS-Local'; Port = 22023; Servers = @($srv); PingServer = '127.0.0.1'; TranslateName = 1003 }; $json.Regions = @($json.Regions | Where-Object { $_.Name -ne 'JoeySERVERS-Local' }) + $reg; $json.CurrentRegionIdx = $json.Regions.Count - 1; $json | ConvertTo-Json -Depth 6 | Set-Content $path -Encoding UTF8; Write-Host 'Added JoeySERVERS-Local! Open Among Us and select JoeySERVERS-Local.' -ForegroundColor Green; pause"
 
