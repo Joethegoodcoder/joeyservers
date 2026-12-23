@@ -11,6 +11,8 @@
 --surface-light: #1e2436;
 --accent: #e11d48;
 --accent-hover: #be123c;
+--win-accent: #2563eb;
+--win-hover: #1d4ed8;
 --text: #f8fafc;
 --muted: #94a3b8;
 --border: #262e45;
@@ -106,14 +108,14 @@ h1 { font-size: 38px; font-weight: 800; margin-bottom: 12px; }
 .subtitle {
 color: var(--muted);
 font-size: 16px;
-max-width: 500px;
+max-width: 520px;
 margin: 0 auto 24px;
 line-height: 1.5;
 }
 
 .input-group {
-max-width: 420px;
-margin: 0 auto 18px;
+max-width: 440px;
+margin: 0 auto 22px;
 text-align: left;
 }
 
@@ -138,30 +140,52 @@ outline: none;
 
 .input-group input:focus { border-color: var(--accent); }
 
+.btn-row {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 14px;
+margin-bottom: 12px;
+}
+
 .cta-btn {
 display: inline-block;
 background: var(--accent);
 color: #ffffff;
 border: none;
-padding: 16px 32px;
-font-size: 18px;
+padding: 16px 28px;
+font-size: 17px;
 font-weight: 700;
 border-radius: 12px;
 cursor: pointer;
 box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+transition: transform 0.15s, background 0.2s;
 }
 
-.cta-btn:hover { background: var(--accent-hover); }
+.cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+.win-btn {
+background: var(--win-accent);
+box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+}
+
+.win-btn:hover { background: var(--win-hover); }
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 20px;
+}
 
 .card {
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 16px;
-padding: 28px;
+padding: 26px;
 margin-bottom: 20px;
 }
 
-.card h2 { font-size: 20px; margin-bottom: 14px; }
+.card h2 { font-size: 19px; margin-bottom: 14px; }
 
 .steps { list-style: none; counter-reset: step-counter; }
 
@@ -169,11 +193,14 @@ margin-bottom: 20px;
 counter-increment: step-counter;
 display: flex;
 align-items: flex-start;
-gap: 14px;
+gap: 12px;
 margin-bottom: 14px;
 color: #cbd5e1;
+font-size: 15px;
 line-height: 1.5;
 }
+
+.steps li:last-child { margin-bottom: 0; }
 
 .steps li::before {
 content: counter(step-counter);
@@ -181,13 +208,22 @@ background: var(--surface-light);
 border: 1px solid var(--border);
 color: var(--text);
 font-weight: 700;
-font-size: 14px;
-min-width: 28px;
-height: 28px;
+font-size: 13px;
+min-width: 26px;
+height: 26px;
 border-radius: 50%;
 display: flex;
 align-items: center;
 justify-content: center;
+margin-top: 1px;
+}
+
+code {
+background: var(--surface-light);
+padding: 2px 6px;
+border-radius: 5px;
+font-size: 13px;
+color: #f8fafc;
 }
 
 footer {
@@ -218,7 +254,7 @@ JoeySERVERS
 <div class="badge">Private Among Us Region</div>
 <h1>Play on JoeySERVERS</h1>
 <p class="subtitle">
-Enter the current 4-word server code below and tap the button to add JoeySERVERS to Among Us.
+Enter the current 4-word server code below, then choose your platform to install JoeySERVERS.
 </p>
 
 <div class="input-group">
@@ -226,38 +262,55 @@ Enter the current 4-word server code below and tap the button to add JoeySERVERS
 <input id="tunnelWords" type="text" placeholder="e.g. apple-river-cloud-train">
 </div>
 
-<button class="cta-btn" onclick="addRegion()">
-+ Add JoeySERVERS Region
+<div class="btn-row">
+<button class="cta-btn" onclick="addRegionIOS()">
+Download for iOS / Android
 </button>
+<button class="cta-btn win-btn" onclick="downloadWindows()">
+Download for Windows
+</button>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<h2>iOS &amp; Android Setup</h2>
+<ol class="steps">
+<li>Open <strong>Among Us</strong> to the main title screen first.</li>
+<li>Enter the 4-word code above and tap <strong>Download for iOS / Android</strong>.</li>
+<li>Tap <strong>Open</strong>, go to <strong>Online</strong>, and pick the new <strong>JoeySERVERS</strong> region in the bottom-right globe menu.</li>
+</ol>
 </div>
 
 <div class="card">
-<h2>How to Connect (iOS &amp; iPadOS)</h2>
+<h2>Windows PC Setup</h2>
 <ol class="steps">
-<li>Open Among Us to the main title screen first.</li>
-<li>Switch back to Safari, enter the 4-word server code above, and tap <b>Add JoeySERVERS Reigon</b>.</li>
-<li>Tap Open, go to Online, open the bottom-right globe menu, and pick the new <b>JoeySERVERS</b> region.</li>
+<li>Close <strong>Among Us</strong>, enter the 4-word code above, and tap <strong>Download for Windows</strong>.</li>
+<li>Double-click the downloaded <code>Install-JoeySERVERS.bat</code> file (if Windows SmartScreen pops up, click <strong>More info &rarr; Run anyway</strong>).</li>
+<li>Open <strong>Among Us</strong>, tap <strong>Online</strong>, and select <strong>JoeySERVERS</strong> from the bottom-right globe menu!</li>
 </ol>
+</div>
 </div>
 </section>
 
 <section id="about" class="page">
 <div class="card">
 <h2>About JoeySERVERS</h2>
-<p style="color: #cbd5e1; line-height: 1.65;">
-<b>JoeySERVERS</b> is a custom private Among Us server powered by Impostor with full iOS compactibillity.
-  Discord:https://discord.gg/Fp6s86WUU
+<p style="color: #cbd5e1; line-height: 1.65; margin-bottom: 14px;">
+<strong>JoeySERVERS</strong> is a custom private Among Us server powered by Impostor with built-in chat commands and custom game modes like <strong>Viper &amp; Seek</strong> (<code>/lobbymode vns</code>).
+</p>
+<p style="color: #94a3b8; line-height: 1.6;">
+Type <code>/help</code> in any lobby chat on JoeySERVERS to view available commands.
 </p>
 </div>
 </section>
 </main>
 
 <footer>
-JoeySERVERS &bull; Custom Among Us Server Region &bull; Discord: https://discord.gg/Fp6s86WUU
+JoeySERVERS &bull; Custom Among Us Server Region
 </footer>
 
 <script>
-// Remember the last code typed on this device
 const saved = localStorage.getItem("joey_sub");
 if (saved) document.getElementById("tunnelWords").value = saved;
 
@@ -268,18 +321,21 @@ document.getElementById(pageId).classList.add('active');
 btn.classList.add('active');
 }
 
-function addRegion() {
+function getCleanSubdomain() {
 let raw = document.getElementById("tunnelWords").value.trim().toLowerCase();
 if (!raw) {
 alert("Please enter the 4-word Cloudflare code first!");
-return;
+return null;
 }
-
-// Clean up if someone pastes the full https://....trycloudflare.com URL
 raw = raw.replace(/^https?:\/\//, "").replace(/\.trycloudflare\.com.*$/, "").replace(/\/$/, "");
 localStorage.setItem("joey_sub", raw);
+return raw;
+}
 
-// Use last 4 chars of the code in the region name so iOS always adds a fresh entry
+function addRegionIOS() {
+const raw = getCleanSubdomain();
+if (!raw) return;
+
 const tag = raw.slice(-4).toUpperCase();
 const host = raw + ".trycloudflare.com";
 const name = encodeURIComponent("JoeySERVERS-" + tag);
@@ -287,7 +343,42 @@ const url = encodeURIComponent("https://" + host);
 
 window.location.href = "amongus://init?servername=" + name + "&serverport=443&serverip=" + url + "&usedtls=false";
 }
+
+function downloadWindows() {
+const raw = getCleanSubdomain();
+if (!raw) return;
+
+const host = raw + ".trycloudflare.com";
+const batLines = [
+"@echo off",
+"title Add JoeySERVERS to Among Us (Windows)",
+'set "DIR=%USERPROFILE%\\AppData\\LocalLow\\Innersloth\\Among Us"',
+'if not exist "%DIR%" (',
+" echo Could not find Among Us folder! Launch Among Us once first.",
+" pause",
+" exit /b",
+")",
+"powershell -Command ^",
+" \"$path = '%DIR%\\regionInfo.json';\" ^",
+" \"if (Test-Path $path) { $json = Get-Content $path -Raw | ConvertFrom-Json } else { $json = [PSCustomObject]@{ CurrentRegionIdx = 0; Regions = @() } };\" ^",
+" \"$newRegion = [PSCustomObject]@{ '$type' = 'DnsRegionInfo, Assembly-CSharp'; Fqdn = '" + host + "'; Name = 'JoeySERVERS'; Port = 443; Servers = @([PSCustomObject]@{ Name = 'JoeySERVERS-Master-1'; Ip = 'https://" + host + "'; Port = 443; UseDtls = $false }); PingServer = '" + host + "'; TranslateName = 1003 };\" ^",
+" \"$json.Regions = @($json.Regions | Where-Object { $_.Name -ne 'JoeySERVERS' }) + $newRegion;\" ^",
+" \"$json.CurrentRegionIdx = $json.Regions.Count - 1;\" ^",
+" \"$json | ConvertTo-Json -Depth 5 | Set-Content $path -Encoding UTF8;\"",
+"echo Done! Open Among Us on PC and select JoeySERVERS from the bottom-right globe menu.",
+"pause"
+].join("\r\n");
+
+const blob = new Blob([batLines], { type: "application/bat" });
+const link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = "Install-JoeySERVERS.bat";
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+}
 </script>
 
 </body>
 </html>
+
