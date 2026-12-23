@@ -372,7 +372,7 @@ const batLines = [
 const blob = new Blob([batLines], { type: "application/bat" });
 const link = document.createElement("a");
 link.href = URL.createObjectURL(blob);
-link.download = "Install-JoeySERVERS.bat";
+link.download = "win_download.bat";
 document.body.appendChild(link);
 link.click();
 document.body.removeChild(link);
